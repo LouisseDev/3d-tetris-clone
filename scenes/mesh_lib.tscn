@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cbfpo826y0jbt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hb7lp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hb7lp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb7lp"]
+vertex_color_is_srgb = true
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="MeshLib" type="Node3D" unique_id=377896211]
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1731348016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+mesh = SubResource("BoxMesh_hb7lp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Box" unique_id=1667314020]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box/StaticBody3D" unique_id=1148286750]
+shape = SubResource("BoxShape3D_hb7lp")
+
+[node name="RedBox" type="MeshInstance3D" parent="." unique_id=2142236725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+mesh = SubResource("BoxMesh_hb7lp")
+surface_material_override/0 = SubResource("StandardMaterial3D_hb7lp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RedBox" unique_id=1833684314]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RedBox/StaticBody3D" unique_id=1489957008]
+shape = SubResource("BoxShape3D_hb7lp")
