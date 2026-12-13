@@ -1,6 +1,6 @@
 extends GridMap
 
-var z_0 := [Vector3i()]
+var t_0 := [Vector3i()]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
