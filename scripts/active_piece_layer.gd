@@ -33,7 +33,7 @@ var s_piece := [s0,s90,s180,s270]
 var z0 := [Vector3i(0,0,0),Vector3i(1,0,0),Vector3i(1,0,1),Vector3i(2,0,1)]
 var z90 := [Vector3i(2,0,0),Vector3i(2,0,1),Vector3i(1,0,1),Vector3i(1,0,2)]
 var z180 := [Vector3i(0,0,1),Vector3i(1,0,1),Vector3i(1,0,2),Vector3i(2,0,2)]
-var z270 := [Vector3i(0,0,2),Vector3i(0,0,1),Vector3i(1,0,1),Vector3i(0,0,1)]
+var z270 := [Vector3i(0,0,2),Vector3i(1,0,0),Vector3i(1,0,1),Vector3i(0,0,1)]
 var z_piece := [z0,z90,z180,z270]
 
 # I piece
@@ -92,6 +92,8 @@ func _process(_delta):
 		steps[1] += 10
 	if (Input.is_action_pressed("right")):
 		steps[2] += 10
+	if (Input.is_action_just_pressed("up")):
+		rotate_piece()
 
 	steps[0] += speed # Every frame, speed is added to the steps variable to make it move down
 	for i in range(steps.size()):
@@ -99,11 +101,19 @@ func _process(_delta):
 			move_piece(directions[i])
 			steps[i] = 0 # Then we set steps back to 0 to restart the process
 	
+	
 # Function for moving pieces
 func move_piece(direction):
 	if can_move(direction):
 		clear_piece()
 		current_pos += direction
+		draw_piece(active_piece[0][rotate_index], current_pos, mesh_id)
+
+# Function for rotating pieces
+func rotate_piece():
+	if can_rotate():
+		clear_piece()
+		rotate_index = (rotate_index + 1) % 4
 		draw_piece(active_piece[0][rotate_index], current_pos, mesh_id)
 
 # Function to draw the piece on the grid map
@@ -146,3 +156,11 @@ func can_move(dir):
 		if not is_free(i + current_pos + dir):
 			move = false
 	return move
+
+func can_rotate():
+	var car = true
+	var future_rotate = (rotate_index + 1) % 4
+	for i in active_piece[0][future_rotate]:
+		if not is_free(i + current_pos):
+			car = false
+	return car

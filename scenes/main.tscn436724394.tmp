@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://db8cx3i7a1se3"]
+
+[ext_resource type="MeshLibrary" uid="uid://ymuasjcvhhfm" path="res://MeshLibFR.meshlib" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://b4mak242l4glg" path="res://scripts/active_piece_layer.gd" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://o1pdk36rx43m" path="res://scripts/board_layer.gd" id="3_sugp2"]
+
+[node name="main" type="Node3D" unique_id=1333564525]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1373702862]
+transform = Transform3D(1, -4.371139e-08, -4.371139e-08, 4.371139e-08, 2.9802322e-08, 1, -4.371139e-08, -1, 2.9802326e-08, 6, 11, 10)
+fov = 108.06434
+
+[node name="ActivePieceLayer" type="GridMap" parent="." unique_id=909808759]
+mesh_library = ExtResource("1_o5qli")
+cell_size = Vector3(1, 1, 1)
+script = ExtResource("2_0wfyh")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="BoardLayer" type="GridMap" parent="." unique_id=649772982]
+mesh_library = ExtResource("1_o5qli")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(0, 0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 11, 0, 0, 12, 0, 0, 13, 0, 0, 14, 0, 0, 15, 0, 0, 16, 0, 0, 17, 0, 0, 18, 0, 0, 19, 0, 0, 20, 0, 0, 21, 0, 1, 21, 0, 2, 21, 0, 3, 21, 0, 4, 21, 0, 5, 21, 0, 6, 21, 0, 7, 21, 0, 8, 21, 0, 9, 21, 0, 10, 21, 0, 11, 0, 0, 11, 1, 0, 11, 2, 0, 11, 3, 0, 11, 4, 0, 11, 5, 0, 11, 6, 0, 11, 7, 0, 11, 8, 0, 11, 9, 0, 11, 10, 0, 11, 11, 0, 11, 12, 0, 11, 13, 0, 11, 14, 0, 11, 15, 0, 11, 16, 0, 11, 17, 0, 11, 18, 0, 11, 19, 0, 11, 20, 0, 11, 21, 0)
+}
+script = ExtResource("3_sugp2")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Label" type="Label" parent="." unique_id=2049887207]
+offset_right = 40.0
+offset_bottom = 23.0
