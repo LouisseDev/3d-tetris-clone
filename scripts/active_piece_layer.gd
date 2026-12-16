@@ -70,8 +70,8 @@ var directions := [Vector3i.BACK,Vector3i.LEFT,Vector3i.RIGHT]
 # Speed at which the pieces fall
 var speed : int
 
+# Reference call to another grid map called BoardLayer
 @onready var board := $"../BoardLayer"
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -135,9 +135,11 @@ func clear_piece():
 	draw_piece(active_piece[0][rotate_index], current_pos, -1)
 
 # Collision logic functions
+# Checks if there is free space on the BoardLayer
 func is_free(pos):
 	return board.get_cell_item(pos) == -1
 
+# Uses is_free function to check if piece can move
 func can_move(dir):
 	var move = true
 	for i in active_piece[0][rotate_index]:
