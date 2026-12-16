@@ -47,7 +47,7 @@ var i_piece := [i0,i90,i180,i270]
 var o := [Vector3i(1,0,0),Vector3i(1,0,1),Vector3i(2,0,0),Vector3i(2,0,1)]
 var o_piece := [o,o,o,o] # the one piece is real Ｏ(≧▽≦)Ｏ
 
-# List of all pieces
+# List of all pieces and corresponding mesh ID
 var all_pieces := [[t_piece,3], [l_piece,5], [j_piece,2], [s_piece,4], [z_piece,1], [i_piece,7], [o_piece,6]]
 # List from which we pick pieces from
 var mix_bag := all_pieces.duplicate()
@@ -56,7 +56,7 @@ var mix_bag := all_pieces.duplicate()
 var rotate_index : int = 0
 # Active piece variable
 var active_piece
-# Mesh id for pieces
+# Mesh id variable
 var mesh_id : int = 0
 
 # Starting position
@@ -70,6 +70,9 @@ var directions := [Vector3i.BACK,Vector3i.LEFT,Vector3i.RIGHT]
 # Speed at which the pieces fall
 var speed : int
 
+@onready var board := $"../BoardLayer"
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	newgame()
@@ -81,7 +84,6 @@ func newgame():
 	active_piece = pick_piece()
 	create_piece()
 	
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	if (Input.is_action_pressed("down")):
@@ -132,15 +134,13 @@ func pick_piece():
 func clear_piece():
 	draw_piece(active_piece[0][rotate_index], current_pos, -1)
 
+# Collision logic functions
 func is_free(pos):
-	if pos in active_piece[0][rotate_index]:
-		return true
-	else: 
-		return get_cell_item(pos) == -1
+	return board.get_cell_item(pos) == -1
 
 func can_move(dir):
 	var move = true
 	for i in active_piece[0][rotate_index]:
-		if is_free(i + current_pos + dir) == :
+		if not is_free(i + current_pos + dir):
 			move = false
 	return move
