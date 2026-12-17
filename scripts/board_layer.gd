@@ -4,7 +4,6 @@ extends GridMap
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	pass
@@ -13,6 +12,7 @@ func draw_piece(piece, pos, mesh):
 	for i in piece:
 		set_cell_item(pos + i, mesh)
 
+# Function to check if there are any completed lines
 func check_lines():
 	var row = 20
 	while row > 0:
@@ -28,6 +28,7 @@ func check_lines():
 func is_free(pos):
 	return get_cell_item(pos) == -1
 
+# Function to move all the rows down from the completed lines
 func rows_down(row):
 	var mesh
 	for i in range(row, 1, -1):

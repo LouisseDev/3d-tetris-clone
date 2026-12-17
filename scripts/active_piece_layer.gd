@@ -100,8 +100,7 @@ func _process(_delta):
 		if steps[i] > steps_frame: # So on the 60th frame, the piece moves
 			move_piece(directions[i])
 			steps[i] = 0 # Then we set steps back to 0 to restart the process
-	
-	
+
 # Function for moving pieces
 func move_piece(direction):
 	if can_move(direction):
@@ -115,6 +114,7 @@ func move_piece(direction):
 			active_piece = pick_piece()
 			create_piece()
 
+# Lock piece clears the piece on the active piece gridmap and draws it on the board gridmap
 func lock_piece():
 	clear_piece()
 	board.draw_piece(active_piece[0][rotate_index], current_pos, mesh_id)
@@ -128,7 +128,7 @@ func rotate_piece():
 	elif not can_move(Vector3i.RIGHT):
 		clear_piece()
 		if active_piece[0] == i_piece:
-			current_pos += Vector3i.LEFT
+			current_pos += Vector3i.LEFT # Have to move it twice for i pieces because it functions weird
 		current_pos += Vector3i.LEFT
 		rotate_piece()
 	elif not can_move(Vector3i.LEFT):
@@ -137,6 +137,8 @@ func rotate_piece():
 			current_pos += Vector3i.RIGHT
 		current_pos += Vector3i.RIGHT
 		rotate_piece()
+	else:
+		pass
 
 # Function to draw the piece on the grid map
 func draw_piece(piece, pos, mesh):
