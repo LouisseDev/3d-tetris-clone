@@ -77,7 +77,7 @@ var speed : int
 func _ready() -> void:
 	newgame()
 
-# Function to call when there's a new game
+# Function to call when starting a new game
 func newgame():
 	steps = [0,0,0] # down, left, right
 	speed = 1
@@ -108,13 +108,35 @@ func move_piece(direction):
 		clear_piece()
 		current_pos += direction
 		draw_piece(active_piece[0][rotate_index], current_pos, mesh_id)
+	else:
+		if direction == Vector3i.BACK:
+			lock_piece()
+			board.check_lines()
+			active_piece = pick_piece()
+			create_piece()
 
-# Function for rotating pieces
+func lock_piece():
+	clear_piece()
+	board.draw_piece(active_piece[0][rotate_index], current_pos, mesh_id)
+
+# Function for rotating pieces, now works even if piece is against the wall
 func rotate_piece():
 	if can_rotate():
 		clear_piece()
 		rotate_index = (rotate_index + 1) % 4
 		draw_piece(active_piece[0][rotate_index], current_pos, mesh_id)
+	elif not can_move(Vector3i.RIGHT):
+		clear_piece()
+		if active_piece[0] == i_piece:
+			current_pos += Vector3i.LEFT
+		current_pos += Vector3i.LEFT
+		rotate_piece()
+	elif not can_move(Vector3i.LEFT):
+		clear_piece()
+		if active_piece[0] == i_piece:
+			current_pos += Vector3i.RIGHT
+		current_pos += Vector3i.RIGHT
+		rotate_piece()
 
 # Function to draw the piece on the grid map
 func draw_piece(piece, pos, mesh):
@@ -157,6 +179,7 @@ func can_move(dir):
 			move = false
 	return move
 
+# Rotate logic
 func can_rotate():
 	var car = true
 	var future_rotate = (rotate_index + 1) % 4
